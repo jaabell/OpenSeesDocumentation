@@ -28,7 +28,8 @@ A copy holds:
 #. the domain time; ``restore`` sets the current and the committed time to it;
 #. the committed displacement, velocity and acceleration of every node;
 #. the committed state of the material points of materials that support it: ``ASDPlasticMaterial3D``,
-   ``LadrunoConcrete3D`` (including the IMPL-EX history and the damage), ``LadrunoUniaxialJ2``;
+   ``ASDConcrete3D`` and ``LadrunoConcrete3D`` (including the IMPL-EX history and the damage),
+   ``LadrunoUniaxialJ2``;
 #. the element state of ``LadrunoBrick`` that is not in its material points: the hourglass shadow copies
    whose damage degrades the stabilization stiffness of ``-formulation ssp``, the enhanced parameters of
    ``-formulation eas`` and the accumulated strain of ``-geom hypo``.
