@@ -34,3 +34,9 @@ These are commands added to the interpreter that do not fit into one of the othe
    misc/wipe
    misc/wipeAnalysis
    misc/exit
+
+.. toctree::
+   :caption: 3. Run environment
+   :maxdepth: 1
+
+   misc/runRecord
