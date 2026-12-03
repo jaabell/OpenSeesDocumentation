@@ -17,6 +17,7 @@ Analysis Commands
    analysis/eigen
    analysis/modalProperties
    analysis/responseSpectrumAnalysis
+   analysis/ladrunoSnapshot
 
 .. rubric:: Background
 
