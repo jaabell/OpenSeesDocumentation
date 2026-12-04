@@ -17,13 +17,13 @@ ASDConcrete3D Material
 
    .. tab:: Tcl
 
-      .. function:: nDMaterial ASDConcrete3D $tag $E $v <-rho $rho> <-fc $fc> <-ft $ft> <-Te $Te -Ts $Ts <-Td $Td>> <-Ce $Ce -Cs $Cs <-Cd $Cd>> <-implex> <-implexControl $implexErrorTolerance $implexTimeReductionLimit> <-implexAlpha $alpha> <-crackPlanes $nct $ncc $smoothingAngle> <-eta $eta> <-tangent> <-autoRegularization $lch_ref> <-Kc $Kc> <-cdf $cdf>
+      .. function:: nDMaterial ASDConcrete3D $tag $E $v <-rho $rho> <-fc $fc> <-ft $ft> <-Te $Te -Ts $Ts <-Td $Td>> <-Ce $Ce -Cs $Cs <-Cd $Cd>> <-implex> <-implexControl $implexErrorTolerance $implexTimeReductionLimit> <-implexAlpha $alpha> <-implexReport $mode> <-crackPlanes $nct $ncc $smoothingAngle> <-eta $eta> <-tangent> <-autoRegularization $lch_ref> <-Kc $Kc> <-cdf $cdf>
 
    .. tab:: Python
 
       .. code-block:: python
 
-         ops.nDMaterial('ASDConcrete3D', tag, E, v, <'-rho', rho>, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-crackPlanes', nct, ncc, smoothingAngle>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>, <'-Kc', Kc>, <'-cdf', cdf>)
+         ops.nDMaterial('ASDConcrete3D', tag, E, v, <'-rho', rho>, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-implexReport', mode>, <'-crackPlanes', nct, ncc, smoothingAngle>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>, <'-Kc', Kc>, <'-cdf', cdf>)
 
 
 .. csv-table:: 
@@ -44,6 +44,7 @@ ASDConcrete3D Material
    -implex, |string|, "Optional. If defined, the IMPL-EX integration will be used, otherwise the standard implicit integration will be used (default)."
    -implexControl $implexErrorTolerance $implexTimeReductionLimit, |string| + 2 |float|, "Optional. **-implexControl**: Activates the control of the IMPL-EX error. **implexErrorTolerance**: Relative error tolerance. **implexTimeReductionLimit**: Minimum allowed relative reduction of the time-step. If the error introduced by the IMPL-EX algorithm is larger than **implexErrorTolerance** , the material will fail during the computation. The user can therfore use an adaptive time-step to reduce the time-step to keep the error under control. If the reduction of the time-step is smaller than **implexTimeReductionLimit** , the error control will be skipped. Suggested values: -implexControl 0.05 0.01."
    -implexAlpha $alpha, |string| + |float|, "Optional. Default = 1. The :math:`\alpha` coefficient for the explicit extrapolation of the internal variables in the IMPL-EX algorithm. It can range from 0 to 1."
+   -implexReport $mode, |string| + |string|, "Optional, Ladruño build only. explicit or implicit (default). With IMPL-EX the global solution is in equilibrium with the explicit stress, but at commit the material computes the implicit correction and reports the implicit stress and damage, so element forces, reactions and recorders after a step do not balance the applied loads once the concrete cracks. With **explicit** the material keeps reporting the explicit state after commit (the implicit internal variables are still committed and used for the next step), so the reactions balance the applied loads. Without -implex it has no effect."
    -crackPlanes $nct $ncc $smoothingAngle, |string| + 2 |integer| + |float|, "Optional. If defined, it activates the anisotropy of internal variables. Tensile internal variables are stored on crack-planes that are equally spaced every :math:`90/nc_t` degrees. Compressive internal variables are stored on crack-planes that are equally spaced every :math:`90/nc_c` degrees. The active crack-plane is chosen based on the current principal stress directions. **smoothingAngle**: Angle in degrees used to smooth the internal variables on crack-planes around the active crack-plane. Suggested values: -crackPlanes 4 4 45.0"
    -eta $eta, |string| + |float|, "Optional. If defined, the rate-dependent model is used (By default the model is rate-independent). **-eta**: Activates the rate-dependent model. **eta**: The viscosity parameter :math:`\eta`, representing the relaxation time of the viscoplastic system."
    -tangent, |string|, "Optional. If defined, the tangent constitutive matrix is used. By default, the secant stiffness is used."
