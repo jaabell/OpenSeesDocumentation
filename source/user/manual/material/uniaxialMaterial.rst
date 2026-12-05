@@ -136,6 +136,7 @@ The following subsections contain information about each material type and its a
       uniaxialMaterials/ViscousDamper
       uniaxialMaterials/BoucWen
       uniaxialMaterials/Bond_SP01
+      uniaxialMaterials/LadrunoBondSlip
       uniaxialMaterials/BARSLIP
       uniaxialMaterials/CastFuse
       uniaxialMaterials/BilinearOilDamper
