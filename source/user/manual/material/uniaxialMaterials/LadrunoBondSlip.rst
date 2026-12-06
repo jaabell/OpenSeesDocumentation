@@ -100,6 +100,33 @@ figure below.
    Bond stress vs slip under cycles of ±0.3, ±0.6, ±1.2, ±2 and ±2 mm: default (left) and
    ``-cyclic`` (right), each also with ``-implex`` (dashed)
 
+**Yield penetration (LadrunoEmbeddedRebar -yieldPen).** Once a bar yields, its bond
+deteriorates, so the yielded length slips (strain penetration into a footing or a joint).
+Model Code 2010 [1]_ (6.1.1.3) reduces the bond stress of a yielded bar by
+
+.. math::
+
+   \tau_{b,y} = \Omega_y\,\tau_b, \qquad
+   \Omega_y = 1 - 0.85\left(1 - e^{-5 a^{0.8}}\right), \qquad
+   a = \frac{\varepsilon_s - \varepsilon_y}{\varepsilon_{su} - \varepsilon_y}
+
+with :math:`\Omega_y = 1` up to yield. The reduction is an option of the tie, because it
+needs the bar strain:
+
+.. code-block:: tcl
+
+   element LadrunoEmbeddedRebar $tag $rebarNode ... -bond $matTag -bondScale $scale -yieldPen $epsY $epsSu -barNodes $n1 <$n2>
+
+``$n1`` and ``$n2`` are the bar nodes next to ``$rebarNode`` along the bar: the far ends of the
+one or two bar segments that meet at the tie. :math:`\varepsilon_s` is the largest axial strain
+of those segments, and the largest tensile value ever reached is kept, so the reduction is
+irreversible. :math:`\Omega_y` is updated when a step is committed, so it lags one step and the
+Newton tangent stays that of the bond law. The bar nodes become extra nodes of the tie (with
+zero stiffness), so the tie and the bar stay on the same process in parallel runs. The option
+requires ``-bond``. The tie response ``yieldPenetration`` returns the current bar strain, the
+largest bar strain and :math:`\Omega_y`. ``bondStress`` and ``axialForce`` include the
+reduction. ``damage``, ``bondDissipation`` and ``bondEnergy`` are those of the unreduced bond law.
+
 .. rubric:: Responses
 
 The material reports ``stress`` (or ``bondStress``), ``strain`` (or ``slip``), ``tangent``,
