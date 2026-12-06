@@ -19,7 +19,7 @@ This command constructs a constant-strain triangular element using three nodes a
    $pressure, |float|, surface pressure (optional; default 0.0)
    $rho, |float|, element mass density per unit volume (optional; default 0.0)
    $b1 $b2, |float|, constant body forces in the domain (optional; default 0.0)
-   -doInitDisp $flag, |integer|, optional: if $flag is non-zero, strains are measured relative to each node's displacement at the moment the element is added to the domain (default off, $flag = 0)
+   -doInitDisp $flag, |integer|, "optional: if $flag is non-zero, strains are measured relative to each node's displacement at the moment the element is added to the domain (default off, $flag = 0)"
 
 .. note::
 
