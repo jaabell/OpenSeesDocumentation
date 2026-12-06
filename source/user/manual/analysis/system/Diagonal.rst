@@ -78,8 +78,8 @@ This ensures that the total contribution from each element is preserved while cr
    .. code-block:: tcl
 
       # Explicit dynamic analysis with lumped mass
+      # equivalently: system Diagonal lumped
       system Diagonal -lumped
-      ;# equivalently:  system Diagonal lumped
 
       constraints Plain
       numberer Plain
