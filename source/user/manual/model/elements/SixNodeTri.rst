@@ -16,8 +16,8 @@ command -- only ``tri6n`` is registered in either interpreter). Use with
    :widths: 10, 10, 40
 
    $eleTag, |integer|, unique element tag
-   $iNode $jNode $kNode, |integer|, the three corner nodes, in counter-clockwise order
-   $lNode $nNode $mNode, |integer|, the three mid-edge nodes: $lNode on edge i-j, $nNode on edge j-k, $mNode on edge k-i
+   $iNode $jNode $kNode, |integer|, "the three corner nodes, in counter-clockwise order"
+   $lNode $nNode $mNode, |integer|, "the three mid-edge nodes: $lNode on edge i-j, $nNode on edge j-k, $mNode on edge k-i"
    $thick, |float|, element thickness
    $type, |string|, material formulation: ``PlaneStrain`` or ``PlaneStress``
    $matTag, |integer|, tag of an nD material
