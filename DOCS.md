@@ -56,7 +56,7 @@ Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`). Statu
 | `recorder EnergyBalance` | feat/energy-balance-recorder | J.A. Abell | Records the energy terms of the model and their balance |
 | `element TenNodeTetrahedronThermal`, `ThermalBoundaryTri6`, `pattern ThermalVolumetric`, `-ThermalHeatSource`, `-ThermalBoundaryConditionTemperature` | feat/thermal-tet10 | J.A. Abell, J. Larenas | Transient heat conduction with quadratic tetrahedra |
 | `nDMaterial TimeVarying` | feat/timevarying-material | J.A. Abell | Material whose properties evolve in time (e.g. curing concrete) |
-| `nDMaterial TimeVaryingEC` (experimental) | feat/timevarying-ec | J.A. Abell | TimeVarying with a state-evolution correction |
+| `nDMaterial TimeVaryingEC` (experimental), `-allowIncrease`; `NDMaterial::getUnloadingTangent` | feat/timevarying-ec | J.A. Abell | TimeVarying with a state-evolution correction, for decreasing properties (degradation); uses the wrapped material's unloading stiffness when it provides one (ASDConcrete3D) |
 | STKO aliases `ASDTet`, `ASDTet10`, `ASDEmbeddedNodeElementTet10` | feat/stko-tcl-aliases | J.A. Abell | Command names expected by STKO for tetrahedra and embedded nodes |
 | H5DRM `-lysmerVelocityLoader`, cfactor hold | feat/h5drm-cfactor-hold-final | J.A. Abell | Domain reduction method input options |
 
