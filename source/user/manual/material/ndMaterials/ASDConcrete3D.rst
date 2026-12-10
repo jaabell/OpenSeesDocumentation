@@ -17,13 +17,13 @@ ASDConcrete3D Material
 
    .. tab:: Tcl
 
-      .. function:: nDMaterial ASDConcrete3D $tag $E $v <-rho $rho> <-fc $fc> <-ft $ft> <-Te $Te -Ts $Ts <-Td $Td>> <-Ce $Ce -Cs $Cs <-Cd $Cd>> <-implex> <-implexControl $implexErrorTolerance $implexTimeReductionLimit> <-implexAlpha $alpha> <-crackPlanes $nct $ncc $smoothingAngle> <-eta $eta> <-tangent> <-autoRegularization $lch_ref> <-Kc $Kc> <-cdf $cdf>
+      .. function:: nDMaterial ASDConcrete3D $tag $E $v <-rho $rho> <-fc $fc> <-ft $ft> <-Te $Te -Ts $Ts <-Td $Td>> <-Ce $Ce -Cs $Cs <-Cd $Cd>> <-implex> <-implexControl $implexErrorTolerance $implexTimeReductionLimit> <-implexAlpha $alpha> <-crackPlanes $nct $ncc $smoothingAngle> <-eta $eta> <-tangent> <-autoRegularization $lch_ref> <-Kc $Kc> <-cdf $cdf> <-shearRetention $beta0 $eps0>
 
    .. tab:: Python
 
       .. code-block:: python
 
-         ops.nDMaterial('ASDConcrete3D', tag, E, v, <'-rho', rho>, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-crackPlanes', nct, ncc, smoothingAngle>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>, <'-Kc', Kc>, <'-cdf', cdf>)
+         ops.nDMaterial('ASDConcrete3D', tag, E, v, <'-rho', rho>, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-crackPlanes', nct, ncc, smoothingAngle>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>, <'-Kc', Kc>, <'-cdf', cdf>, <'-shearRetention', beta0, eps0>)
 
 
 .. csv-table:: 
@@ -58,6 +58,7 @@ ASDConcrete3D Material
       Effect of :math:`K_c` on the triaxial-compression part of the failure surface.
    "
    -cdf $cdf, |string| + |float|, "Optional (default = 0). The Cross-Damage-Factor (cdf) control the dilatancy of the material. cdf should be >= 0. The larger cdf, the smaller the dilatancy. 0 is the optimal value for concrete."
+   -shearRetention $beta0 $eps0, |string| + 2 |float|, "Optional (default: off, the original law). Shear transfer across an open crack (aggregate-interlock-like). The rotating-crack law transfers next to no shear across a crack once the principal directions rotate away from it; with this option a fraction :math:`\beta = \beta_0/(1 + \langle \varepsilon_{nn} \rangle/\varepsilon_0)` of the shear stress lost to damage on the crack plane is restored, where :math:`n` is the committed crack normal (the direction of the largest tensile opening so far) and :math:`\varepsilon_{nn}` the committed normal strain across it. 0 <= $beta0 <= 1, $eps0 > 0 (a large $eps0 gives a constant :math:`\beta_0`). See the note below."
 
 Theory
 """"""
@@ -152,3 +153,23 @@ References
 * Oliver, J., Huespe, A. E., & Cante, J. C. (2008). "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems" Computer Methods in Applied Mechanics and Engineering, 197(21-24), 1865-1889 (`Link to article <https://core.ac.uk/download/pdf/325948712.pdf>`__)
 
 Code Developed by: **Massimo Petracca** at ASDEA Software, Italy.
+
+.. note:: **-shearRetention** (ladruño)
+
+   With :math:`\tilde{\sigma}` the effective (undamaged) trial stress and :math:`\sigma_r` the stress of the
+   rotating-crack law, the stress becomes
+
+   .. math::
+
+      \sigma = \sigma_r + \beta\, P_s(n) : (\tilde{\sigma} - \sigma_r),
+      \qquad P_s(n) : s = n \otimes \tau + \tau \otimes n,\quad \tau = s\,n - (n \cdot s\,n)\,n
+
+   i.e. :math:`\beta` of the shear traction lost to damage on the plane with normal :math:`n` is given back. The
+   crack normal and the opening :math:`\varepsilon_{nn}` are taken from the committed state, so :math:`\beta` and
+   :math:`P_s` are constant within a step, the secant stiffness :math:`(W + \beta P_s (I - W))\,C_0` is exact, and the
+   option works with **-implex**. The term is zero while the principal directions coincide with the crack (pure
+   opening), it is objective, and it is active only once tension damage is non-zero. It adds shear stiffness and
+   strength to cracked regions crossed by shear (e.g. the cracked web of a reinforced-concrete wall), which the
+   rotating-crack law alone lacks; :math:`\beta_0` around 0.05 to 0.2 and :math:`\varepsilon_0` of a few
+   :math:`10^{-3}` are a reasonable start, to be calibrated against tests.
+
