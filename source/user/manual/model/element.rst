@@ -214,6 +214,7 @@ The following subsections contain information about each element type and its ar
    elements/ASI3D8
    elements/AV3D4
    elements/ASDEmbeddedNodeElement
+   elements/LadrunoEmbeddedRebar
    elements/ASDAbsorbingBoundary
    elements/RockingBC
    elements/FSIFluidBoundaryElement2D
