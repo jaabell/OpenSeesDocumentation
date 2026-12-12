@@ -120,9 +120,12 @@ needs the bar strain:
 ``$n1`` and ``$n2`` are the bar nodes next to ``$rebarNode`` along the bar: the far ends of the
 one or two bar segments that meet at the tie. :math:`\varepsilon_s` is the largest axial strain
 of those segments, and the largest tensile value ever reached is kept, so the reduction is
-irreversible. :math:`\Omega_y` is updated when a step is committed, so it lags one step and the
-Newton tangent stays that of the bond law. The bar nodes become extra nodes of the tie (with
-zero stiffness), so the tie and the bar stay on the same process in parallel runs. The option
+irreversible. :math:`\Omega_y` is evaluated at the trial state, from the larger of the committed
+maximum and the current strain, so a converged step is in equilibrium with the :math:`\Omega_y` it
+commits and the result does not depend on the step size. While the bar strain grows past its
+maximum, the tangent includes :math:`\tau\,\partial\Omega_y/\partial\varepsilon_s`, which couples the
+tie to the bar nodes (an unsymmetric term). The bar nodes become extra nodes of the tie, so the
+tie and the bar stay on the same process in parallel runs. The option
 requires ``-bond``. The tie response ``yieldPenetration`` returns the current bar strain, the
 largest bar strain and :math:`\Omega_y`. ``bondStress`` and ``axialForce`` include the
 reduction. ``damage``, ``bondDissipation`` and ``bondEnergy`` are those of the unreduced bond law.
