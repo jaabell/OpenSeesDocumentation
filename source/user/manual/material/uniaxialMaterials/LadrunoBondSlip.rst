@@ -80,9 +80,13 @@ full rectangles: there is no pinching and no cyclic degradation.
 * the frictional stress is
   :math:`\tau_{fr} = (1-d)\ r\ \tau_f\ \min(1,\ \tau(\min(s_{peak}, s_1))/\tau_{max})`, so it builds
   up with the largest slip reached, up to :math:`r\,\tau_f`;
-* the damage grows with the dissipated bond energy :math:`E` (work minus the recoverable
-  :math:`\tau^2/2k_0`), :math:`d = 1 - \exp(-1.2\,(E/E_0)^{1.1})` [2]_. The damage of the last
-  committed step is used, so it is constant within a step.
+* the damage grows with the bond energy :math:`E` dissipated off the virgin backbone (work minus
+  the recoverable :math:`\tau^2/2k_0`, on the frictional plateau and the reloads),
+  :math:`d = 1 - \exp(-1.2\,(E/E_0)^{1.1})` [2]_. A monotonic pull therefore follows the
+  undamaged backbone. The damage is solved together with the trial stress and enters the tangent,
+  so a converged step is in equilibrium with the damage it commits and the response does not
+  depend on the step size. With ``-implex`` the damage of the last committed step is used.
+  ``bondDissipation`` reports the total dissipated energy, including that on the backbone.
 
 **-implex.** On the softening branch the tangent is negative, which can hurt Newton when many
 bond points soften at once. With ``-implex``, once a peak slip is past :math:`s_2` the step uses
