@@ -15,13 +15,13 @@ The command to generate such a material
 
    .. tab:: Tcl
 
-      .. function:: nDMaterial PressureDependMultiYield02 $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac1 $contrac3 $dilat1 $dilat3 <$noYieldSurf <$r1 $Gs1 ...> $contrac2 $dilat2 $liquefac1 $liquefac2 $e $cs1 $cs2 $cs3 $pa <$c>>
+      .. function:: nDMaterial PressureDependMultiYield02 $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac1 $contrac3 $dilat1 $dilat3 <$noYieldSurf <$r1 $Gs1 ...> $contrac2 $dilat2 $liquefac1 $liquefac2 $e $cs1 $cs2 $cs3 $pa <$c>> <-closeGap>
 
    .. tab:: Python
 
       .. code-block:: python
 
-         ops.nDMaterial('PressureDependMultiYield02', tag, nd, rho, refShearModul, refBulkModul, frictionAng, peakShearStra, refPress, pressDependCoe, PTAng, contrac1, contrac3, dilat1, dilat3, <noYieldSurf, <r1, Gs1, ...>, contrac2, dilat2, liquefac1, liquefac2, e, cs1, cs2, cs3, pa, <c>>)
+         ops.nDMaterial('PressureDependMultiYield02', tag, nd, rho, refShearModul, refBulkModul, frictionAng, peakShearStra, refPress, pressDependCoe, PTAng, contrac1, contrac3, dilat1, dilat3, <noYieldSurf, <r1, Gs1, ...>, contrac2, dilat2, liquefac1, liquefac2, e, cs1, cs2, cs3, pa, <c>>, <'-closeGap'>)
 
 
 .. csv-table:: 
@@ -49,6 +49,7 @@ The command to generate such a material
    e, |float|, "Initial void ratio, optional (default is 0.6)."
    cs1 cs2 cs3 $pa, |float|, "Parameters defining a straight critical-state line ec in e-p’ space. (default values: cs1=0.9, cs2=0.02, cs3=0.7, pa =101 kPa)."
    c, |float|, "Numerical constant (default value = 0.3 kPa)"
+   -closeGap, |string|, "Optional, last argument: the volume that opens at zero pressure must close before pressure returns. Off by default. See the section on opening and closing below."
 
 .. admonition:: Recorder queries and Outputs
    The following information may be extracted for this material at a given integration point, using the OpenSees Element Recorder facility ``stress``, ``strain``, ``backbone``, or ``tangent``.
@@ -72,6 +73,29 @@ The command to generate such a material
       Elastic:   updateMaterialStage -material $tag -stage 0
       Elastoplastic:	updateMaterialStage -material $tag -stage 1
 
+
+.. rubric:: Opening and closing at zero pressure (``-closeGap``)
+
+The effective pressure cannot go below zero. By default, the volumetric strain past that point is not remembered, and
+pressure returns as soon as the soil starts to compress again. For example, a 3D element that starts at 20 kPa, opens by a
+volumetric strain of 0.002 and goes back to the initial strain ends at 144 kPa, not 20 kPa.
+
+With ``-closeGap`` the material keeps that strain as a gap, so that the volumetric strain is the sum of the elastic strain,
+the plastic strain and the gap:
+
+* expansion at zero pressure opens the gap;
+* compression and shear-induced dilation close it, and pressure stays at zero until it is closed;
+* shear-induced contraction at zero pressure does not open it, so the response at constant volume is the same with and
+  without the option.
+
+The same element then returns at 19.7 kPa with 1000 steps per leg, and the difference from 20 kPa goes down with the step
+size. The element response ``material $GaussNum gapStrain`` gives the gap.
+
+.. note::
+
+   When a gap closes, the soil lands on what is below it, and the material itself dissipates almost none of that impact. In
+   dynamic analyses without damping this can give larger acceleration peaks than the default. Use some
+   stiffness-proportional damping where the soil can open, for example near a free surface, and compare both options.
 
 **SUGGESTED PARAMETER VALUES**
 
