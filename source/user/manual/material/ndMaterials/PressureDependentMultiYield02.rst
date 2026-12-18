@@ -125,6 +125,17 @@ in all cases. Stiffness-proportional Rayleigh damping on the initial stiffness d
 :math:`\beta_K` = 0.001; 0.003 did, but reduced the settlement to a quarter. ``-minStiffPress`` changes the model at low pressure,
 so check its effect on the results you report. The value is saved for restarts.
 
+The value can also be changed during the analysis, for example to leave the construction stages unchanged and use the floor
+only in the seismic stage:
+
+.. code-block:: tcl
+
+   setParameter -val 20.0 -eleRange 1 1000000 minStiffPress $matTag
+
+It reaches the material through elements and wrappers that forward parameters (``stdBrick``, ``BezierTet10``,
+``StagedStrain``). In OpenSeesPy pass the material tag as a string: ``ops.setParameter('-val', 20.0, '-eleRange', 1, 1000000,
+'minStiffPress', str(matTag))``. A value of 0 switches the floor off.
+
 **SUGGESTED PARAMETER VALUES**
 
 .. csv-table:: 
