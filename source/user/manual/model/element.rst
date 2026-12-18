@@ -121,6 +121,7 @@ The following subsections contain information about each element type and its ar
 
    elements/FourNodeTetrahedron
    elements/TenNodeTetrahedron
+   elements/BezierTet10
 
 **Joint Elements**
 
