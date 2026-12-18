@@ -15,7 +15,7 @@ How to re-audit: list the new names registered on ladruño (`git diff $(git merg
 over `SRC/classTags.h`, `SRC/tcl/commands.cpp`, `SRC/interpreter/`, the `TclModelBuilder*Command.cpp` files), then
 `git grep -F <name> <ref> -- source` over every `origin/*` and `upstream/master` ref in the docs repo.
 
-Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`). Status: **yes** = page exists;
+Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`) and 2026-12-18 (`4f0c75e53`). Status: **yes** = page exists;
 **partial** = mentioned or documented in part, no page of its own; **no**.
 
 ## Documented
@@ -34,10 +34,10 @@ Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`). Statu
 | `system Diagonal -lumped` | feat/tcl-diagonal-lumped | feat/tcl-diagonal-lumped | yes | J.A. Abell | Lumped-mass option of the Diagonal and MPIDiagonal solvers in Tcl |
 | split elastic boundary | feat/split-elastic-boundary | feat/split-elastic-boundary | yes | J.A. Abell | Two half-property elastic branches in one quad or brick |
 | run log | feat/esmeralda-runlog | feat/esmeralda-runlog | yes | J.A. Abell | Optional record of each run (script, errors, finish) for cluster run databases |
-| `nDMaterial LadrunoConcrete3D`, `uniaxialMaterial LadrunoUniaxialJ2` | feat/ladruno-concrete-snapshot | feat/ladruno-concrete-snapshot (named in the ladrunoSnapshot page only) | partial | N. Mora-Bowen | CDPM2-type plastic-damage concrete, and a uniaxial Voce + Chaboche J2 steel |
+| `nDMaterial LadrunoConcrete3D`, `uniaxialMaterial LadrunoUniaxialJ2` | feat/ladruno-concrete-snapshot | feat/ladruno-concrete-snapshot (a page each, with verified examples) | yes | N. Mora-Bowen | CDPM2-type plastic-damage concrete with crack-band regularization, and a uniaxial Voce + Chaboche J2 material with Lemaitre damage |
 | `element LadrunoEmbeddedRebar` | feat/ladruno-brick-rebar | feat/ladruno-brick-rebar (element page, example); feat/ladruno-bondslip (bond and `-yieldPen`, in the LadrunoBondSlip page) | yes | N. Mora-Bowen, J.A. Abell | Ties a rebar node to a host solid element, with a bond-slip law and yield penetration; bar nodes may have 6 DOFs (beam bars, translations tied; feat/ladruno-rebar-mixed-ndf, J.A. Abell) |
-| `element LadrunoBrick` | feat/ladruno-brick-rebar | — (used in examples only) | partial | N. Mora-Bowen | 8-node hexahedron with standard, B-bar, reduced and SSP formulations |
-| `element BezierTet10` | feat/bezier-tet10 | — (mentioned in the ASDP docs) | partial | N. Mora-Bowen, P. Palacios | Quadratic Bézier tetrahedron |
+| `element LadrunoBrick` | feat/ladruno-brick-rebar | feat/ladruno-brick-rebar (element page, cantilever example) | yes | N. Mora-Bowen | 8-node hexahedron with standard, B-bar, reduced, SSP and EAS formulations, and corotational, finite-strain and hypoelastic kinematics |
+| `element BezierTet10` | feat/bezier-tet10 | feat/bezier-tet10 (element page, self-weight column example) | yes | N. Mora-Bowen, P. Palacios | Quadratic Bézier tetrahedron with positive lumped mass, for explicit dynamics |
 
 ## Not documented
 
