@@ -14,13 +14,13 @@ and is meshed exactly like a ten-node tetrahedron.
 
    .. tab:: Tcl
 
-      .. function:: element BezierTet10 $eleTag $n1 ... $n10 $matTag <-bbar> <-cMass> <-rho $rho> <-bodyForce $bx $by $bz>
+      .. function:: element BezierTet10 $eleTag $n1 ... $n10 $matTag <-bbar> <-cMass> <-rho $rho> <-bodyForce $bx $by $bz> <-basis $basis> <-lumped $lump>
 
    .. tab:: Python
 
       .. code-block:: python
 
-         ops.element('BezierTet10', eleTag, *eleNodes, matTag, '-bbar', '-cMass', '-rho', rho, '-bodyForce', bx, by, bz)
+         ops.element('BezierTet10', eleTag, *eleNodes, matTag, '-bbar', '-cMass', '-rho', rho, '-bodyForce', bx, by, bz, '-basis', basis, '-lumped', lump)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -33,6 +33,8 @@ and is meshed exactly like a ten-node tetrahedron.
    -cMass, , "consistent mass matrix. The default is the lumped mass :math:`\rho V_e/10` at every node, for explicit analysis."
    -rho $rho, |float|, "mass density (default: the material's density)."
    -bodyForce $bx $by $bz, 3 |float|, "body force per unit volume. Applied in full unless an element load of type ``-selfWeight`` is defined, which then scales it by its factors and the load factor (as in :ref:`TenNodeTetrahedron`)."
+   -basis $basis, |string|, "``bernstein`` (default) or ``lagrange``. See :ref:`BezierTet10-lagrange` below."
+   -lumped $lump, |string|, "lumping of the mass when ``-cMass`` is not given: ``rowsum`` (default for ``bernstein``, :math:`\rho V_e/10` per node) or ``HRZ`` (default for ``lagrange``)."
 
 The command name ``bezierTet10`` is also accepted.
 
@@ -63,6 +65,57 @@ the mid-edge nodes to control points (Kadapa 2019, eqs. 11–13), so any ten-nod
 
 The current version is validated for straight-sided elements (mid-edge nodes at the edge midpoints); a warning is
 printed for curved ones. Only small-displacement kinematics are available in this build.
+
+.. _BezierTet10-lagrange:
+
+Lagrange basis and HRZ lumped mass
+""""""""""""""""""""""""""""""""""
+
+``-basis lagrange`` turns the element into the standard isoparametric quadratic tetrahedron: the shape functions are
+:math:`L_i(2L_i-1)` at the vertices and :math:`4L_iL_j` at the mid-edge nodes, every degree of freedom is the
+displacement at its node (the warning above does not apply), and curved elements are allowed. The stiffness is the
+same as that of :ref:`TenNodeTetrahedron` (same 4-point rule).
+
+The row sum of the Lagrange mass is negative at the vertices (:math:`-\rho V_e/20`), so this basis is lumped with
+the Hinton-Rock-Zienkiewicz (HRZ) rule: the diagonal of the consistent mass, scaled so that it adds up to the element
+mass. For a straight-sided element this puts :math:`\rho V_e/36` at each vertex and :math:`4\rho V_e/27` at each
+mid-edge node. ``-lumped rowsum`` is rejected with this basis; ``-cMass`` gives the consistent mass.
+``-lumped HRZ`` can also be used with the Bernstein basis.
+
+With the HRZ mass the body force is distributed with the same nodal weights (the self-weight is exactly
+:math:`M g`, as for the default row-sum Bernstein element). With ``-cMass`` it is the consistent load.
+
+Why: with lumped mass the Lagrange basis has much less dispersion. A fixed-free elastic shear column
+(:math:`V_s = 200`, :math:`H = 100`, 10 m tetrahedra, gmsh mesh, ``CentralDifferenceLadruno`` with
+``system Diagonal -lumped``, free vibration) gives these frequency errors against :math:`(2n-1)V_s/4H`:
+
+.. csv-table::
+   :header: "elements per wavelength", "Bernstein, row sum", "Lagrange, HRZ"
+   :widths: 10, 10, 10
+
+   13.3, -0.84 %, -0.24 %
+   8.0, -2.25 %, -0.56 %
+   5.7, -4.43 %, -1.11 %
+   4.4, -7.24 %, -1.79 %
+   3.6, -10.6 %, -2.52 %
+
+The price is a smaller critical time step, about 0.64 times that of the Bernstein element on the same mesh
+(6.8 against 10.5 ms on a structured version of the column, from ``CentralDifferenceLadruno -cfl``).
+
+The two bases cannot share a mid-edge node: the node is a control point on one side and a physical node on the
+other, so the displacement field is not continuous across the face. Use one basis per connected mesh.
+
+The script below checks the nodal distribution of the self-weight of one element (:math:`V_e = 4`,
+:math:`\rho g = 1`) for each option:
+
+.. code-block:: none
+
+   bernstein rowsum    vertices 0.400000  mid-edges 0.400000  sum 4.000000
+   bernstein HRZ       vertices 0.500000  mid-edges 0.333333  sum 4.000000
+   lagrange  HRZ       vertices 0.111111  mid-edges 0.592593  sum 4.000000
+   lagrange  -cMass    vertices -0.200000  mid-edges 0.800000  sum 4.000000
+
+:download:`BezierTet10_lumping.tcl <BezierTet10_lumping.tcl>`
 
 Element recorder responses
 """"""""""""""""""""""""""
@@ -100,6 +153,8 @@ Code developed by: **N. Mora-Bowen, P. Palacios** (Ladruño fork of OpenSees), w
 References
 """"""""""
 
+#. Hinton, E., Rock, T. and Zienkiewicz, O.C. (1976). A note on mass lumping and related processes in the finite
+   element method. *Earthquake Engineering and Structural Dynamics*, 4(3), 245–249. doi:10.1002/eqe.4290040305
 #. Kadapa, C. (2019). Novel quadratic Bézier triangular and tetrahedral elements using existing mesh generators:
    Applications to linear nearly incompressible elastostatics and implicit and explicit elastodynamics.
    *International Journal for Numerical Methods in Engineering*, 117(5), 543–573. doi:10.1002/nme.5967
