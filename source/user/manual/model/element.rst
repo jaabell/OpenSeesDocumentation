@@ -111,6 +111,7 @@ The following subsections contain information about each element type and its ar
    elements/stdBrick
    elements/bbarBrick
    elements/SSPbrick
+   elements/LadrunoBrick
    elements/TwentyNodeBrick
 
 **Tetrahedrons**
