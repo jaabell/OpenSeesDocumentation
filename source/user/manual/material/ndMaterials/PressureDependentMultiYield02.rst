@@ -15,13 +15,13 @@ The command to generate such a material
 
    .. tab:: Tcl
 
-      .. function:: nDMaterial PressureDependMultiYield02 $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac1 $contrac3 $dilat1 $dilat3 <$noYieldSurf <$r1 $Gs1 ...> $contrac2 $dilat2 $liquefac1 $liquefac2 $e $cs1 $cs2 $cs3 $pa <$c>> <-closeGap>
+      .. function:: nDMaterial PressureDependMultiYield02 $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac1 $contrac3 $dilat1 $dilat3 <$noYieldSurf <$r1 $Gs1 ...> $contrac2 $dilat2 $liquefac1 $liquefac2 $e $cs1 $cs2 $cs3 $pa <$c>> <-closeGap> <-minStiffPress $pMin>
 
    .. tab:: Python
 
       .. code-block:: python
 
-         ops.nDMaterial('PressureDependMultiYield02', tag, nd, rho, refShearModul, refBulkModul, frictionAng, peakShearStra, refPress, pressDependCoe, PTAng, contrac1, contrac3, dilat1, dilat3, <noYieldSurf, <r1, Gs1, ...>, contrac2, dilat2, liquefac1, liquefac2, e, cs1, cs2, cs3, pa, <c>>, <'-closeGap'>)
+         ops.nDMaterial('PressureDependMultiYield02', tag, nd, rho, refShearModul, refBulkModul, frictionAng, peakShearStra, refPress, pressDependCoe, PTAng, contrac1, contrac3, dilat1, dilat3, <noYieldSurf, <r1, Gs1, ...>, contrac2, dilat2, liquefac1, liquefac2, e, cs1, cs2, cs3, pa, <c>>, <'-closeGap'>, <'-minStiffPress', pMin>)
 
 
 .. csv-table:: 
@@ -50,6 +50,7 @@ The command to generate such a material
    cs1 cs2 cs3 $pa, |float|, "Parameters defining a straight critical-state line ec in e-p’ space. (default values: cs1=0.9, cs2=0.02, cs3=0.7, pa =101 kPa)."
    c, |float|, "Numerical constant (default value = 0.3 kPa)"
    -closeGap, |string|, "Optional, last argument: the volume that opens at zero pressure must close before pressure returns. Off by default. See the section on opening and closing below."
+   -minStiffPress $pMin, |float|, "Optional, after the numbers: the elastic and plastic moduli are computed at a mean effective pressure of at least pMin (stress units). The strength is not changed. Off by default. See the section on low pressure below."
 
 .. admonition:: Recorder queries and Outputs
    The following information may be extracted for this material at a given integration point, using the OpenSees Element Recorder facility ``stress``, ``strain``, ``backbone``, or ``tangent``.
@@ -94,8 +95,35 @@ size. The element response ``material $GaussNum gapStrain`` gives the gap.
 .. note::
 
    When a gap closes, the soil lands on what is below it, and the material itself dissipates almost none of that impact. In
-   dynamic analyses without damping this can give larger acceleration peaks than the default. Use some
-   stiffness-proportional damping where the soil can open, for example near a free surface, and compare both options.
+   dynamic analyses without damping this can give larger acceleration peaks than the default. See the next section.
+
+.. rubric:: Stiffness near zero pressure (``-minStiffPress``)
+
+The moduli scale as :math:`\left(\frac{p' + p_r}{p'_r + p_r}\right)^{d}`, with :math:`d` = ``pressDependCoe`` and
+:math:`p_r` a small residual pressure from the cohesion. With :math:`d > 0` they almost vanish near zero pressure. A compression
+wave that runs into soil at low pressure, for example when an upper layer is thrown up by vertical shaking and lands again,
+steepens into a front narrower than one element. The computed accelerations near that front then grow as the mesh is refined,
+while the low-frequency response does not change. In a 10 m column shaken vertically at 1 g (explicit, no damping), the largest
+vertical crest acceleration was 129, 208, 371 and 687 m/s\ :sup:`2` with 10, 20, 40 and 80 elements, and the same history
+low-passed at 25 Hz was 36, 33, 30 and 29 m/s\ :sup:`2`. These peaks do not make the analysis unstable, but they are not a
+property of the soil. Filter accelerations before reporting them, or use ``-minStiffPress``.
+
+With ``-minStiffPress $pMin`` the moduli are computed at :math:`\max(p', p_{min})`. Elastic and plastic moduli are both
+affected; the yield surfaces (strength) are not. In the same column:
+
+.. csv-table::
+   :header: "pMin (kPa)", "10 elements", "40 elements", "80 elements", "settlement, 40 elements (m)"
+   :widths: 10, 10, 10, 10, 15
+
+   "0 (default)", "129", "371", "687", "0.083"
+   "10", "69", "136", "248", "0.087"
+   "20", "52", "56", "64", "0.086"
+   "40", "32", "35", "42", "0.082"
+
+Peaks are in m/s\ :sup:`2`. The low-passed peaks stayed between 28 and 36 m/s\ :sup:`2` and the settlement within 0.08-0.09 m
+in all cases. Stiffness-proportional Rayleigh damping on the initial stiffness did not stop the growth up to
+:math:`\beta_K` = 0.001; 0.003 did, but reduced the settlement to a quarter. ``-minStiffPress`` changes the model at low pressure,
+so check its effect on the results you report. The value is saved for restarts.
 
 **SUGGESTED PARAMETER VALUES**
 
