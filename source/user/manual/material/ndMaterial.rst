@@ -65,6 +65,7 @@ The following subsections contain information about each material type and its a
    :maxdepth: 1
 
    ndMaterials/ASDConcrete3D
+   ndMaterials/LadrunoConcrete3D
    ndMaterials/OrthotropicRAConcrete
    ndMaterials/SmearedSteelDoubleLayer
    ndMaterials/FAM_CS
