@@ -37,7 +37,7 @@ Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`) and 20
 | `nDMaterial LadrunoConcrete3D`, `uniaxialMaterial LadrunoUniaxialJ2` | feat/ladruno-concrete-snapshot | feat/ladruno-concrete-snapshot (a page each, with verified examples) | yes | N. Mora-Bowen | CDPM2-type plastic-damage concrete with crack-band regularization, and a uniaxial Voce + Chaboche J2 material with Lemaitre damage |
 | `element LadrunoEmbeddedRebar` | feat/ladruno-brick-rebar | feat/ladruno-brick-rebar (element page, example); feat/ladruno-bondslip (bond and `-yieldPen`, in the LadrunoBondSlip page) | yes | N. Mora-Bowen, J.A. Abell | Ties a rebar node to a host solid element, with a bond-slip law and yield penetration; bar nodes may have 6 DOFs (beam bars, translations tied; feat/ladruno-rebar-mixed-ndf, J.A. Abell) |
 | `element LadrunoBrick` | feat/ladruno-brick-rebar | feat/ladruno-brick-rebar (element page, cantilever example) | yes | N. Mora-Bowen | 8-node hexahedron with standard, B-bar, reduced, SSP and EAS formulations, and corotational, finite-strain and hypoelastic kinematics |
-| `element BezierTet10` | feat/bezier-tet10 | feat/bezier-tet10 (element page, self-weight column example) | yes | N. Mora-Bowen, P. Palacios | Quadratic Bézier tetrahedron with positive lumped mass, for explicit dynamics |
+| `element BezierTet10` | feat/bezier-tet10 | feat/bezier-tet10 (element page, self-weight column example; -basis lagrange / -lumped HRZ section with lumping example) | yes | N. Mora-Bowen, P. Palacios; Lagrange/HRZ option J.A. Abell | Quadratic Bézier tetrahedron with positive lumped mass, for explicit dynamics; optional Lagrange basis with HRZ mass (less dispersion) |
 
 ## Not documented
 
