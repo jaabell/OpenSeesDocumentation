@@ -14,13 +14,13 @@ and is meshed exactly like a ten-node tetrahedron.
 
    .. tab:: Tcl
 
-      .. function:: element BezierTet10 $eleTag $n1 ... $n10 $matTag <-bbar> <-cMass> <-rho $rho> <-bodyForce $bx $by $bz> <-basis $basis> <-lumped $lump>
+      .. function:: element BezierTet10 $eleTag $n1 ... $n10 $matTag <-bbar> <-cMass> <-rho $rho> <-bodyForce $bx $by $bz> <-basis $basis> <-lumped $lump> <-explicit>
 
    .. tab:: Python
 
       .. code-block:: python
 
-         ops.element('BezierTet10', eleTag, *eleNodes, matTag, '-bbar', '-cMass', '-rho', rho, '-bodyForce', bx, by, bz, '-basis', basis, '-lumped', lump)
+         ops.element('BezierTet10', eleTag, *eleNodes, matTag, '-bbar', '-cMass', '-rho', rho, '-bodyForce', bx, by, bz, '-basis', basis, '-lumped', lump, '-explicit')
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -34,6 +34,7 @@ and is meshed exactly like a ten-node tetrahedron.
    -rho $rho, |float|, "mass density (default: the material's density)."
    -bodyForce $bx $by $bz, 3 |float|, "body force per unit volume. Applied in full unless an element load of type ``-selfWeight`` is defined, which then scales it by its factors and the load factor (as in :ref:`TenNodeTetrahedron`)."
    -basis $basis, |string|, "``bernstein`` (default) or ``lagrange``. See :ref:`BezierTet10-lagrange` below."
+   -explicit, , "explicit-only storage: the element keeps no mass cache and no cached initial stiffness (a 30×30 matrix each, about 14 KB per element together) and forms them when asked. Results are identical. Use it for explicit runs with many elements, where the integrator assembles the mass once."
    -lumped $lump, |string|, "lumping of the mass when ``-cMass`` is not given: ``rowsum`` (default for ``bernstein``, :math:`\rho V_e/10` per node) or ``HRZ`` (default for ``lagrange``)."
 
 The command name ``bezierTet10`` is also accepted.
