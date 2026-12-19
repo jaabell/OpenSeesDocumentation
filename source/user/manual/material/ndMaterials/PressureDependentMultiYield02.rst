@@ -136,6 +136,20 @@ It reaches the material through elements and wrappers that forward parameters (`
 ``StagedStrain``). In OpenSeesPy pass the material tag as a string: ``ops.setParameter('-val', 20.0, '-eleRange', 1, 1000000,
 'minStiffPress', str(matTag))``. A value of 0 switches the floor off.
 
+.. rubric:: Memory and per-material surfaces
+
+The sizes and plastic moduli of the yield surfaces depend only on the material parameters, so all elements using one
+``nDMaterial`` share one table of them. Each Gauss point stores only the surface centres, about 1.9 kB with 20 surfaces
+instead of 2.7 kB. Results are unchanged.
+
+.. note::
+
+   ``setParameter ... frictionAngle`` and ``... cohesion`` were always per material (the value is shared by every element
+   using the tag), but the surfaces used to be rebuilt only in the elements the parameter reached. Now the rebuilt sizes
+   and moduli apply to every element of that material, also those outside ``-ele``/``-eleRange``. To give different
+   strengths to different zones, define one ``nDMaterial`` per zone. ``minStiffPress`` and ``updateMaterialStage`` are
+   not affected.
+
 **SUGGESTED PARAMETER VALUES**
 
 .. csv-table:: 
