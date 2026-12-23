@@ -15,7 +15,7 @@ How to re-audit: list the new names registered on ladruño (`git diff $(git merg
 over `SRC/classTags.h`, `SRC/tcl/commands.cpp`, `SRC/interpreter/`, the `TclModelBuilder*Command.cpp` files), then
 `git grep -F <name> <ref> -- source` over every `origin/*` and `upstream/master` ref in the docs repo.
 
-Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`) and 2026-12-18 (`4f0c75e53`). Status: **yes** = page exists;
+Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`), 2026-12-18 (`4f0c75e53`) and 2026-12-23 (`5e59deb19`). Status: **yes** = page exists;
 **partial** = mentioned or documented in part, no page of its own; **no**.
 
 ## Documented
