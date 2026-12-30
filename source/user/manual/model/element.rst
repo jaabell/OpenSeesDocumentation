@@ -202,6 +202,7 @@ The following subsections contain information about each element type and its ar
    :maxdepth: 1
 
    elements/PML
+   elements/LadrunoCPML
 
 **Miscellaneous**
 
