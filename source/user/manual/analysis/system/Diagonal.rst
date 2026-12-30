@@ -43,8 +43,8 @@ The matrix stored is:
    #. Without **-lumped**, the off-diagonal terms of the matrix are ignored. With **-lumped**, each one is added to the diagonal term of its row (row-sum lumping), so that, for a consistent mass matrix :math:`m_{ij}`, the diagonal term becomes :math:`\tilde{m}_{ii} = \sum_{j} m_{ij}`.
    #. All the diagonal terms must be non-zero.
    #. The system only stores **n** values, instead of the :math:`n^2` of a full matrix, so it uses very little memory.
-   #. In the Tcl interpreter of versions up to 3.8.0, **-lumped** is ignored and the off-diagonal terms are not lumped.
-   #. For **MPIDiagonal** in a parallel application, **-lumped** is ignored.
+   #. In versions up to 3.8.0, the Tcl interpreter ignores **-lumped**, and so does **MPIDiagonal** in a parallel application (OpenSeesMP): the off-diagonal terms are not lumped.
+   #. In OpenSeesSP, **Diagonal** ignores **-lumped**.
 
 .. warning::
 
