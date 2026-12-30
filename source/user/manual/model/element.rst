@@ -197,7 +197,7 @@ The following subsections contain information about **$eleType** and the number 
    :maxdepth: 1   
 
    elements/PML
-   elements/SplitElastic
+   elements/LadrunoSplitAbsorbingBoundary
 
 15. Misc.
 

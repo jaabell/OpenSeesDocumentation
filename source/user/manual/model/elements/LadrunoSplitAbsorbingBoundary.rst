@@ -1,14 +1,14 @@
-.. _SplitElastic:
+.. _LadrunoSplitAbsorbingBoundary:
 
-SplitElastic Element
-^^^^^^^^^^^^^^^^^^^^
+LadrunoSplitAbsorbingBoundary Element
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``SplitElastic`` contains two coincident, half-property, small-strain isotropic
+``LadrunoSplitAbsorbingBoundary`` contains two coincident, half-property, small-strain isotropic
 elastic continua in one four-node quadrilateral (2-D) or eight-node brick (3-D).
 It is intended for a finite split absorbing exterior, with complementary free
 and fixed branch ends and optional passive relative-velocity damping.
 
-.. function:: element('SplitElastic', eleTag, *eleNodes, E, nu, rho, <'-thickness', t>, <'-planeStrain'|'-planeStress'>, <'-lMass'|'-cMass'>, <'-coupling', eta>, <'-couplingFactors', *factors>)
+.. function:: element('LadrunoSplitAbsorbingBoundary', eleTag, *eleNodes, E, nu, rho, <'-thickness', t>, <'-planeStrain'|'-planeStress'>, <'-lMass'|'-cMass'>, <'-coupling', eta>, <'-couplingFactors', *factors | '-box', *box, '-L', d>)
 
 The Tcl command has the same argument order, without Python punctuation.
 The model dimension selects four or eight node tags. Standard ``quad`` and
@@ -30,6 +30,15 @@ be positive. Full 2x2 or 2x2x2 Gauss integration is used.
   ``c_i = eta * factor_i * integral(N_i dV)``. Adjacent contributions add.
   Thus a prescribed nodal taper can reproduce a separately assembled viscous
   connector exactly. The coefficient is **not halved** with branch properties.
+* ``-box xmin xmax ymin ymax <zmin zmax> -L d`` is the alternative to
+  ``-couplingFactors``: the element computes the factors from the node
+  coordinates as ``factor_i = max(0, 1 - s_i/d)``, where ``s_i`` is the largest
+  outward offset of node ``i`` from the box (zero inside it). The factor is 1 on
+  the interior boundary and falls linearly to 0 at depth ``d``, the terminal.
+  One command then serves every element of the layer, whatever its position.
+  The box takes four values in 2-D and six in 3-D; ``-box`` and ``-L`` go
+  together, and they cannot be combined with ``-couplingFactors``. The factor
+  at a shared node has no effect (its branches cannot move relative to each other).
 
 Node DOFs and terminal constraints
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -140,11 +149,13 @@ Example (3-D)
     node 3 1 1 0
     node 6 1 0 1
     node 7 1 1 1
-    element SplitElastic 1 1 2 3 4 5 6 7 8 1000.0 0.25 2.0 -coupling 10.0 -couplingFactors 1 0 0 1 1 0 0 1
+    element LadrunoSplitAbsorbingBoundary 1 1 2 3 4 5 6 7 8 1000.0 0.25 2.0 -coupling 10.0 -couplingFactors 1 0 0 1 1 0 0 1
+    # Same element with the taper computed from the geometry (interior x <= 0, terminal at x = 1):
+    #   element LadrunoSplitAbsorbingBoundary 1 1 2 3 4 5 6 7 8 1000.0 0.25 2.0 -coupling 10.0 -box -1e9 0 -1e9 1e9 -1e9 1e9 -L 1.0
     foreach n {2 3 6 7} { fix $n 1 1 1 0 0 0 }
     # Connect ordinary elastic interior elements to nodes 1,4,5,8.
 
 Independent operator, passivity, patch, transient and database checks are
-provided in ``tests/test_split_elastic.py`` in the OpenSees source repository.
+provided in ``tests/test_ladruno_split_absorbing_boundary.py`` in the OpenSees source repository.
 
 Code developed by Jose Antonio Abell.
