@@ -45,6 +45,7 @@ Audit 2026-12-05 (ladruño `dd02f7e5c`), updated 2026-12-06 (`9696035a4`), 2026-
 
 | Command / option | Code branch | Author | Description |
 |---|---|---|---|
+| `element LadrunoCPML` | feat/ladruno-cpml | N. Mora-Bowen | Convolutional perfectly matched layer (CFS-PML) for 2D and 3D wave problems, using displacement DOFs only, plus a Biot u-p variant |
 | `integrator LadrunoHHT`, `LadrunoGeneralizedAlpha` | feat/ladruno-ddm-integrators | N. Mora-Bowen | HHT and generalized-alpha with DDM response sensitivities |
 | `integrator LadrunoArcLength`, `LadrunoIndirectControl`, `LadrunoDynamicRelaxation`, `ladrunoDR` | feat/ladruno-brick-rebar | N. Mora-Bowen | Static path-following and dynamic-relaxation solvers |
 | `integrator CentralDifferenceLadruno`, `constraints LadrunoProjection` | feat/ladruno-brick-rebar | N. Mora-Bowen | Leap-frog explicit integrator and its constraint handler |
